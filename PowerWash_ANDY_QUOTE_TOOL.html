@@ -1,0 +1,1678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Vancouver Power Wash Pro - Quote Builder</title>
+  <style>
+    :root {
+      --navy: #0d2f6f;
+      --navy-2: #143f8f;
+      --blue: #1e6fd5;
+      --cyan: #2fb5ea;
+      --sky: #dff3fb;
+      --sky-2: #eef8fd;
+      --line: #c6deef;
+      --ink: #12304f;
+      --muted: #5f738c;
+      --panel: rgba(255,255,255,.92);
+      --paper: #ffffff;
+      --danger: #c83b3b;
+      --success: #0f8d63;
+      --shadow: 0 22px 42px rgba(18,48,79,.10);
+      --radius: 22px;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(47,181,234,.10), transparent 35%),
+        linear-gradient(180deg, #f4fbff 0%, #edf6fb 100%);
+      color: var(--ink);
+    }
+    body { min-height: 100vh; }
+    button, input, textarea, select { font: inherit; }
+    input, textarea, select {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 13px 14px;
+      background: #fff;
+      color: var(--ink);
+      outline: none;
+      transition: border-color .2s ease, box-shadow .2s ease;
+    }
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 4px rgba(30,111,213,.12);
+    }
+    textarea { min-height: 100px; resize: vertical; }
+
+    .app {
+      width: min(1380px, calc(100vw - 20px));
+      margin: 14px auto 0;
+      padding-bottom: 120px;
+    }
+
+    .topbar {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 60%, var(--cyan) 100%);
+      color: #fff;
+      border-radius: 28px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 96px 1fr;
+      gap: 18px;
+      align-items: center;
+      position: sticky;
+      top: 10px;
+      z-index: 8;
+    }
+    .topbar .logo-shell {
+      width: 96px;
+      height: 96px;
+      display: grid;
+      place-items: center;
+      border-radius: 20px;
+      background: rgba(255,255,255,.14);
+      border: 1px solid rgba(255,255,255,.14);
+      overflow: hidden;
+    }
+    .topbar .logo-shell img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 8px;
+    }
+    .topbar h1 {
+      margin: 0;
+      font-size: clamp(24px, 4vw, 34px);
+      line-height: 1.02;
+      letter-spacing: .01em;
+    }
+    .topbar p {
+      margin: 6px 0 0;
+      opacity: .9;
+      font-size: 14px;
+    }
+    .chips {
+      margin-top: 12px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 12px;
+      background: rgba(255,255,255,.14);
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 999px;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .layout {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: minmax(380px, 470px) minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid rgba(255,255,255,.85);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      backdrop-filter: blur(10px);
+    }
+    .panel-header {
+      padding: 18px 20px 0;
+    }
+    .panel-header h2 {
+      margin: 0;
+      font-size: 18px;
+    }
+    .panel-header p {
+      margin: 7px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .panel-body {
+      padding: 18px 20px 20px;
+    }
+    .stack {
+      display: grid;
+      gap: 16px;
+    }
+    .section {
+      border: 1px solid #deebf5;
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(255,255,255,.96), rgba(247,251,254,.96));
+      overflow: hidden;
+    }
+    .section-title {
+      padding: 14px 16px;
+      border-bottom: 1px solid #e4eef6;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(180deg, rgba(223,243,251,.8), rgba(255,255,255,.55));
+    }
+    .section-title strong {
+      font-size: 14px;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      color: var(--navy);
+    }
+    .section-inner {
+      padding: 14px;
+      display: grid;
+      gap: 12px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .field label {
+      display: block;
+      margin-bottom: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .03em;
+      color: var(--muted);
+    }
+    .field small,
+    .hint {
+      display: block;
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .readonly-card {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--sky-2);
+      padding: 14px;
+      color: var(--ink);
+      line-height: 1.55;
+      font-size: 14px;
+    }
+    .readonly-card strong {
+      display: block;
+      color: var(--navy);
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+
+    .item-list {
+      display: grid;
+      gap: 12px;
+    }
+    .item-card {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #fff;
+      padding: 14px;
+      box-shadow: 0 10px 18px rgba(18,48,79,.05);
+    }
+    .item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .item-pill {
+      min-width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--navy);
+      background: rgba(47,181,234,.15);
+    }
+    .line-total {
+      background: #f7fbff;
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 14px;
+      min-height: 48px;
+      padding: 12px 16px;
+      cursor: pointer;
+      transition: transform .16s ease, box-shadow .16s ease, opacity .16s ease;
+      font-weight: 700;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--navy), var(--blue) 60%, var(--cyan));
+      color: #fff;
+      box-shadow: 0 14px 24px rgba(20,63,143,.22);
+    }
+    .btn-secondary {
+      background: #fff;
+      color: var(--navy);
+      box-shadow: inset 0 0 0 1px rgba(13,47,111,.18);
+    }
+    .btn-danger {
+      background: rgba(200,59,59,.08);
+      color: var(--danger);
+      box-shadow: inset 0 0 0 1px rgba(200,59,59,.18);
+    }
+    .btn-sm {
+      min-height: 0;
+      padding: 8px 12px;
+      border-radius: 12px;
+      font-size: 13px;
+    }
+
+    .toolbar-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .status {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #f2f8fc;
+      color: var(--muted);
+      font-size: 13px;
+      border: 1px solid #dbe8f2;
+      line-height: 1.45;
+    }
+    .status.ok {
+      background: #eefaf5;
+      border-color: #cbeada;
+      color: var(--success);
+    }
+    .status.err {
+      background: #fff4f4;
+      border-color: #f0d4d4;
+      color: var(--danger);
+    }
+    .filename-preview {
+      font-weight: 800;
+      color: var(--navy);
+      word-break: break-word;
+    }
+
+    .preview-area {
+      padding: 16px;
+    }
+    .paper {
+      width: min(100%, 880px);
+      margin: 0 auto;
+      background: var(--paper);
+      border-radius: 24px;
+      border: 1px solid #d9e8f3;
+      box-shadow: 0 22px 44px rgba(18,48,79,.10);
+      overflow: hidden;
+    }
+    .quote-preview {
+      background: #fff;
+      color: var(--ink);
+    }
+    .quote-hero {
+      display: grid;
+      grid-template-columns: 1.15fr .95fr;
+      gap: 0;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 55%, var(--cyan) 100%);
+      color: #fff;
+    }
+    .brand-side {
+      padding: 26px 28px;
+      display: grid;
+      grid-template-columns: 96px 1fr;
+      gap: 16px;
+      align-items: center;
+    }
+    .brand-side .brand-logo {
+      width: 96px;
+      height: 96px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.13);
+      border: 1px solid rgba(255,255,255,.16);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+    .brand-side .brand-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 8px;
+    }
+    .brand-copy h2 {
+      margin: 0;
+      font-size: clamp(24px, 4vw, 33px);
+      line-height: 1.05;
+      letter-spacing: .01em;
+    }
+    .brand-copy .tag {
+      margin: 8px 0 10px;
+      font-size: 14px;
+      opacity: .9;
+    }
+    .brand-copy .meta {
+      font-size: 13px;
+      line-height: 1.65;
+      opacity: .96;
+    }
+
+    .quote-side {
+      background: rgba(255,255,255,.08);
+      backdrop-filter: blur(6px);
+      padding: 24px 26px;
+      display: grid;
+      align-content: center;
+      gap: 14px;
+    }
+    .quote-side .title {
+      font-size: clamp(34px, 5vw, 50px);
+      font-weight: 900;
+      letter-spacing: .04em;
+      line-height: 1;
+      text-align: right;
+    }
+    .meta-grid {
+      display: grid;
+      gap: 8px;
+    }
+    .meta-row {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 12px;
+      padding: 8px 12px;
+      border-radius: 14px;
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.12);
+      font-size: 13px;
+    }
+    .meta-row span {
+      opacity: .82;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      font-weight: 700;
+    }
+    .meta-row strong {
+      text-align: right;
+      font-weight: 800;
+    }
+
+    .quote-body {
+      padding: 24px 28px 28px;
+    }
+    .dual-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .info-card {
+      border: 1px solid #d8e8f3;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .info-card .head {
+      background: linear-gradient(90deg, var(--sky) 0%, #f7fbff 100%);
+      border-bottom: 1px solid #e0ecf5;
+      padding: 11px 14px;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--navy);
+    }
+    .info-card .body {
+      padding: 14px;
+      font-size: 14px;
+      line-height: 1.65;
+      white-space: pre-line;
+    }
+    .info-card .body strong {
+      font-size: 16px;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .items-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      overflow: hidden;
+      border-radius: 16px;
+    }
+    .items-table thead th {
+      background: linear-gradient(180deg, #e4f5fd 0%, #d1eefb 100%);
+      color: #0b3d71;
+      text-align: left;
+      padding: 12px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+      border-bottom: 1px solid #cae4f2;
+    }
+    .items-table tbody td {
+      padding: 12px;
+      border-bottom: 1px solid #e2edf5;
+      vertical-align: top;
+    }
+    .items-table tbody tr:nth-child(even) td {
+      background: #fbfeff;
+    }
+    .service-name {
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+    .desc-text {
+      color: #405975;
+      line-height: 1.55;
+      white-space: pre-line;
+    }
+    .num {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .summary-wrap {
+      display: grid;
+      grid-template-columns: 1fr minmax(260px, 320px);
+      gap: 16px;
+      align-items: start;
+      margin-top: 18px;
+    }
+    .notes-box {
+      border: 1px solid #d7e8f4;
+      border-radius: 18px;
+      background: #fbfeff;
+      overflow: hidden;
+    }
+    .notes-box .head {
+      padding: 11px 14px;
+      border-bottom: 1px solid #e4eef6;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--navy);
+      background: linear-gradient(90deg, #f5fbff, #edf7fc);
+    }
+    .notes-box .body {
+      padding: 14px;
+      white-space: pre-wrap;
+      font-size: 13px;
+      color: #385168;
+      line-height: 1.7;
+      min-height: 140px;
+    }
+    .notes-box .mark-label {
+      display: inline-block;
+      margin-bottom: 10px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: #e7f5fc;
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .04em;
+    }
+
+    .totals {
+      border: 1px solid #cbe6f3;
+      border-radius: 18px;
+      background: #fafdff;
+      overflow: hidden;
+    }
+    .total-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+      padding: 12px 14px;
+      border-bottom: 1px solid #e0edf5;
+      font-size: 14px;
+    }
+    .total-row strong {
+      font-size: 18px;
+      color: var(--navy);
+    }
+    .total-row.grand {
+      background: linear-gradient(135deg, var(--navy), var(--blue) 60%, var(--cyan));
+      color: #fff;
+      border-bottom: none;
+      font-weight: 800;
+    }
+    .total-row.grand strong { color: #fff; }
+    .footnote {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid #e2edf4;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      color: var(--muted);
+      font-size: 12px;
+      flex-wrap: wrap;
+    }
+
+    .floating-bar {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: calc(10px + var(--safe-bottom));
+      width: min(980px, calc(100vw - 14px));
+      display: grid;
+      grid-template-columns: 1fr auto auto auto auto;
+      gap: 10px;
+      align-items: center;
+      padding: 10px;
+      border-radius: 22px;
+      background: rgba(11,43,97,.92);
+      border: 1px solid rgba(255,255,255,.10);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 18px 38px rgba(8,26,62,.28);
+      z-index: 25;
+    }
+    .floating-total {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: center;
+      min-height: 56px;
+      padding: 10px 14px;
+      border-radius: 16px;
+      background: rgba(255,255,255,.10);
+      color: #fff;
+    }
+    .floating-total span {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      opacity: .8;
+    }
+    .floating-total strong {
+      font-size: clamp(18px, 4vw, 24px);
+    }
+    .floating-bar .btn {
+      min-width: 108px;
+    }
+
+    .toast {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      max-width: min(420px, calc(100vw - 36px));
+      padding: 12px 16px;
+      background: rgba(11,43,97,.94);
+      color: #fff;
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transform: translateY(-8px);
+      pointer-events: none;
+      transition: .2s ease;
+      z-index: 30;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hidden-input { display: none; }
+
+    @media (max-width: 1160px) {
+      .layout { grid-template-columns: 1fr; }
+      .topbar { position: static; }
+    }
+    @media (max-width: 860px) {
+      .quote-hero { grid-template-columns: 1fr; }
+      .brand-side { grid-template-columns: 80px 1fr; padding: 20px; }
+      .brand-side .brand-logo { width: 80px; height: 80px; }
+      .quote-side { padding: 20px; }
+      .quote-side .title { text-align: left; }
+      .meta-row strong { text-align: left; }
+      .dual-cards, .summary-wrap { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 760px) {
+      .app { width: min(100vw - 10px, 100%); }
+      .topbar {
+        grid-template-columns: 72px 1fr;
+        padding: 14px;
+        border-radius: 24px;
+      }
+      .topbar .logo-shell {
+        width: 72px;
+        height: 72px;
+      }
+      .layout { gap: 14px; }
+      .panel-header { padding: 16px 16px 0; }
+      .panel-body, .preview-area { padding: 14px; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .quote-body { padding: 16px; }
+      .floating-bar {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      .floating-total { grid-column: 1 / -1; }
+      .floating-bar .btn { width: 100%; min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <section class="topbar">
+      <div class="logo-shell"><img id="topbarLogo" src="https://i.postimg.cc/vZb7s6dg/LOGO.png" alt="Company logo" crossorigin="anonymous" referrerpolicy="no-referrer"></div>
+      <div>
+        <h1>Vancouver Power Wash Pro Quote Builder</h1>
+        <p>Phone-friendly quote input with professional PDF / Excel export, MARK-based filenames, and re-upload editing from exported Excel.</p>
+        <div class="chips">
+          <span class="chip">External logo link</span>
+          <span class="chip">Real .xlsx export</span>
+          <span class="chip">Open PDF in new tab</span>
+          <span class="chip">Re-upload Excel to edit</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="layout">
+      <section class="panel editor-panel">
+        <div class="panel-header">
+          <h2>Quote Input</h2>
+          <p>Build the quote on the left. The preview on the right is the part that will be used for PDF export.</p>
+        </div>
+        <div class="panel-body">
+          <div class="stack">
+
+            <div class="section">
+              <div class="section-title"><strong>Quote Settings</strong></div>
+              <div class="section-inner">
+                <div class="grid-2">
+                  <div class="field">
+                    <label for="quoteNumber">Quote #</label>
+                    <input id="quoteNumber" type="text" value="24018" />
+                  </div>
+                  <div class="field">
+                    <label for="mark">MARK / Site Name</label>
+                    <input id="mark" type="text" value="Glenmont" />
+                  </div>
+                </div>
+                <div class="grid-3">
+                  <div class="field">
+                    <label for="invoiceDate">Quote Date</label>
+                    <input id="invoiceDate" type="date" />
+                  </div>
+                  <div class="field">
+                    <label for="dueDate">Due Date</label>
+                    <input id="dueDate" type="date" />
+                  </div>
+                  <div class="field">
+                    <label for="taxRate">Tax Rate (%)</label>
+                    <input id="taxRate" type="number" step="0.01" value="5" />
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="logoUrl">Logo URL</label>
+                  <input id="logoUrl" type="text" value="https://i.postimg.cc/vZb7s6dg/LOGO.png" />
+                  <small>Used for preview, PDF, and Excel export.</small>
+                </div>
+                <div class="field">
+                  <label>Output File Name</label>
+                  <div class="readonly-card filename-preview" id="filenamePreview">QUOTE-24018_Glenmont</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="section">
+              <div class="section-title"><strong>Bill To</strong></div>
+              <div class="section-inner">
+                <div class="grid-2">
+                  <div class="field">
+                    <label for="billToName">Contact Name</label>
+                    <input id="billToName" type="text" value="Chris Wong" />
+                  </div>
+                  <div class="field">
+                    <label for="billToCompany">Company</label>
+                    <input id="billToCompany" type="text" value="" placeholder="Optional" />
+                  </div>
+                </div>
+                <div class="grid-2">
+                  <div class="field">
+                    <label for="billToPhone">Phone</label>
+                    <input id="billToPhone" type="text" value="672-727-7766" />
+                  </div>
+                  <div class="field">
+                    <label for="billToEmail">Email</label>
+                    <input id="billToEmail" type="text" value="manager.bishoponthepark@quaypacific.com" />
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="billToAddress">Address</label>
+                  <textarea id="billToAddress">#206-9440 202 St
+Langley, BC</textarea>
+                </div>
+              </div>
+            </div>
+
+            <div class="section">
+              <div class="section-title"><strong>Company Defaults</strong></div>
+              <div class="section-inner">
+                <div class="readonly-card">
+                  <strong id="companyNamePreviewText">Vancouver Power Wash Pro</strong>
+                  <div id="companyInfoCardText">36 1959 - 165A St, Surrey, BC<br>Email: vanwashpro@gmail.com<br>Phone: 778-259-4555<br>GST: 75077 7963 RT0001</div>
+                </div>
+                <div class="grid-2">
+                  <div class="field">
+                    <label for="companyName">Company Name</label>
+                    <input id="companyName" type="text" value="Vancouver Power Wash Pro" />
+                  </div>
+                  <div class="field">
+                    <label for="companyPhone">Company Phone</label>
+                    <input id="companyPhone" type="text" value="778-259-4555" />
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="companyAddress">Company Address</label>
+                  <textarea id="companyAddress">36 1959 - 165A St, Surrey, BC</textarea>
+                </div>
+                <div class="grid-2">
+                  <div class="field">
+                    <label for="companyEmail">Company Email</label>
+                    <input id="companyEmail" type="text" value="vanwashpro@gmail.com" />
+                  </div>
+                  <div class="field">
+                    <label for="gstNumber">GST #</label>
+                    <input id="gstNumber" type="text" value="75077 7963 RT0001" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="section">
+              <div class="section-title">
+                <strong>Line Items</strong>
+                <button class="btn btn-primary btn-sm" type="button" id="addItemBtn">+ Add Item</button>
+              </div>
+              <div class="section-inner">
+                <div id="itemList" class="item-list"></div>
+              </div>
+            </div>
+
+            <div class="section">
+              <div class="section-title"><strong>MARK / Terms</strong></div>
+              <div class="section-inner">
+                <div class="field">
+                  <label for="markNote">MARK Note / Remark</label>
+                  <textarea id="markNote" placeholder="Extra site note, access note, or internal remark tied to the MARK">Concrete common area cleaning around the property. Access coordination may be needed onsite.</textarea>
+                </div>
+                <div class="field">
+                  <label for="termsText">Terms & Conditions</label>
+                  <textarea id="termsText">Job-specific safety plan for every site.
+Five million commercial insurance.
+We guarantee our work. If we have missed an area or not done a satisfactory job, we will return to rectify the reported deficiency without further expense to our clients. Any deficiencies must be reported within seven days after completion of the work.
+Please note that we are not responsible for any water damage inside the units as a result of our work.</textarea>
+                </div>
+              </div>
+            </div>
+
+            <div class="section">
+              <div class="section-title"><strong>Actions</strong></div>
+              <div class="section-inner">
+                <div class="toolbar-row">
+                  <button type="button" class="btn btn-secondary" id="uploadBtn">Upload Exported Excel</button>
+                  <button type="button" class="btn btn-secondary" id="excelBtn">Export Excel</button>
+                  <button type="button" class="btn btn-primary" id="pdfBtn">Open PDF</button>
+                </div>
+                <input id="excelUpload" class="hidden-input" type="file" accept=".xlsx" />
+                <div id="statusText" class="status">Ready.</div>
+                <div class="hint">Open PDF will generate a real PDF and open it in a new tab. From there Andy can print or download using the browser PDF viewer.</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <section class="panel preview-panel">
+        <div class="panel-header">
+          <h2>Quote Preview</h2>
+          <p>This preview is the professional layout used for PDF export.</p>
+        </div>
+        <div class="preview-area">
+          <div class="paper">
+            <div class="quote-preview" id="quotePreview"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="floating-bar">
+    <div class="floating-total">
+      <div>
+        <span>Grand Total</span><br>
+        <strong id="floatingGrand">$0.00</strong>
+      </div>
+      <div class="hint" style="margin:0; color:rgba(255,255,255,.82); text-align:right;">
+        Items: <strong id="floatingItems">0</strong><br>
+        Subtotal: <strong id="floatingSubtotal">$0.00</strong>
+      </div>
+    </div>
+    <button class="btn btn-secondary" type="button" id="floatAddItem">+ Item</button>
+    <button class="btn btn-secondary" type="button" id="floatUpload">Upload</button>
+    <button class="btn btn-secondary" type="button" id="floatExcel">Excel</button>
+    <button class="btn btn-primary" type="button" id="floatPdf">PDF</button>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script>
+    const DEFAULTS = {
+      companyName: 'Vancouver Power Wash Pro',
+      companyAddress: '36 1959 - 165A St, Surrey, BC',
+      companyPhone: '778-259-4555',
+      companyEmail: 'vanwashpro@gmail.com',
+      gstNumber: '75077 7963 RT0001',
+      logoUrl: 'https://i.postimg.cc/vZb7s6dg/LOGO.png'
+    };
+
+    const state = {
+      items: [],
+      resolvedLogoDataUrl: null,
+      lastLogoUrl: ''
+    };
+
+    const els = {
+      quoteNumber: document.getElementById('quoteNumber'),
+      mark: document.getElementById('mark'),
+      invoiceDate: document.getElementById('invoiceDate'),
+      dueDate: document.getElementById('dueDate'),
+      taxRate: document.getElementById('taxRate'),
+      logoUrl: document.getElementById('logoUrl'),
+      billToName: document.getElementById('billToName'),
+      billToCompany: document.getElementById('billToCompany'),
+      billToPhone: document.getElementById('billToPhone'),
+      billToEmail: document.getElementById('billToEmail'),
+      billToAddress: document.getElementById('billToAddress'),
+      companyName: document.getElementById('companyName'),
+      companyAddress: document.getElementById('companyAddress'),
+      companyPhone: document.getElementById('companyPhone'),
+      companyEmail: document.getElementById('companyEmail'),
+      gstNumber: document.getElementById('gstNumber'),
+      markNote: document.getElementById('markNote'),
+      termsText: document.getElementById('termsText'),
+      companyNamePreviewText: document.getElementById('companyNamePreviewText'),
+      companyInfoCardText: document.getElementById('companyInfoCardText'),
+      filenamePreview: document.getElementById('filenamePreview'),
+      itemList: document.getElementById('itemList'),
+      quotePreview: document.getElementById('quotePreview'),
+      statusText: document.getElementById('statusText'),
+      topbarLogo: document.getElementById('topbarLogo'),
+      floatingGrand: document.getElementById('floatingGrand'),
+      floatingItems: document.getElementById('floatingItems'),
+      floatingSubtotal: document.getElementById('floatingSubtotal'),
+      excelUpload: document.getElementById('excelUpload'),
+      toast: document.getElementById('toast')
+    };
+
+    function escapeHtml(value) {
+      return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function nl2br(text) {
+      return escapeHtml(text || '').replace(/\n/g, '<br>');
+    }
+
+    function money(value) {
+      const number = Number(value || 0);
+      return number.toLocaleString('en-CA', {
+        style: 'currency',
+        currency: 'CAD',
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    function formatDate(iso) {
+      if (!iso) return '-';
+      const d = new Date(iso + 'T00:00:00');
+      if (Number.isNaN(d.getTime())) return iso;
+      return d.toLocaleDateString('en-CA', { year: 'numeric', month: 'short', day: 'numeric' });
+    }
+
+    function sanitizeSegment(str, fallback = 'NA') {
+      const cleaned = String(str || '')
+        .trim()
+        .replace(/[\\/:*?"<>|]+/g, '')
+        .replace(/\s+/g, '_')
+        .replace(/_+/g, '_')
+        .replace(/^_+|_+$/g, '');
+      return cleaned || fallback;
+    }
+
+    function buildFilenameBase() {
+      const q = sanitizeSegment(els.quoteNumber.value || '0001', '0001');
+      const mark = sanitizeSegment(els.mark.value || 'NO_MARK', 'NO_MARK');
+      return `QUOTE-${q}_${mark}`;
+    }
+
+    function showToast(text) {
+      els.toast.textContent = text;
+      els.toast.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => els.toast.classList.remove('show'), 2200);
+    }
+
+    function setStatus(text = '', type = '') {
+      els.statusText.textContent = text;
+      els.statusText.className = 'status' + (type ? ` ${type}` : '');
+    }
+
+    async function loadImageAsDataUrl(url) {
+      try {
+        const response = await fetch(url, { mode: 'cors' });
+        if (!response.ok) throw new Error('Image request failed');
+        const blob = await response.blob();
+        return await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onloadend = () => resolve(reader.result);
+          reader.onerror = reject;
+          reader.readAsDataURL(blob);
+        });
+      } catch (err) {
+        return null;
+      }
+    }
+
+    async function resolveLogo() {
+      const url = els.logoUrl.value.trim() || DEFAULTS.logoUrl;
+      els.topbarLogo.src = url;
+      if (state.lastLogoUrl === url) return;
+      state.lastLogoUrl = url;
+      state.resolvedLogoDataUrl = await loadImageAsDataUrl(url);
+      renderPreview();
+    }
+
+    function updateCompanyReadonlyCard(data) {
+      els.companyNamePreviewText.textContent = data.companyName || DEFAULTS.companyName;
+      els.companyInfoCardText.innerHTML = nl2br(`${data.companyAddress}\nEmail: ${data.companyEmail}\nPhone: ${data.companyPhone}\nGST: ${data.gstNumber}`);
+    }
+
+    function getData() {
+      const items = state.items
+        .map(item => ({
+          itemName: String(item.itemName || '').trim(),
+          description: String(item.description || '').trim(),
+          quantity: Number(item.quantity || 0),
+          unitPrice: Number(item.unitPrice || 0)
+        }))
+        .filter(item => item.itemName || item.description || item.quantity || item.unitPrice);
+
+      const subtotal = items.reduce((sum, item) => sum + item.quantity * item.unitPrice, 0);
+      const taxRate = Number(els.taxRate.value || 0);
+      const taxAmount = subtotal * (taxRate / 100);
+      const total = subtotal + taxAmount;
+      const logoUrl = els.logoUrl.value.trim() || DEFAULTS.logoUrl;
+
+      return {
+        quoteNumber: els.quoteNumber.value.trim(),
+        mark: els.mark.value.trim(),
+        invoiceDate: els.invoiceDate.value,
+        dueDate: els.dueDate.value,
+        taxRate,
+        logoUrl,
+        logoDataUrl: state.resolvedLogoDataUrl,
+        billTo: {
+          name: els.billToName.value.trim(),
+          company: els.billToCompany.value.trim(),
+          phone: els.billToPhone.value.trim(),
+          email: els.billToEmail.value.trim(),
+          address: els.billToAddress.value.trim()
+        },
+        companyName: els.companyName.value.trim(),
+        companyAddress: els.companyAddress.value.trim(),
+        companyPhone: els.companyPhone.value.trim(),
+        companyEmail: els.companyEmail.value.trim(),
+        gstNumber: els.gstNumber.value.trim(),
+        markNote: els.markNote.value.trim(),
+        termsText: els.termsText.value.trim(),
+        items,
+        subtotal,
+        taxAmount,
+        total,
+        filenameBase: buildFilenameBase(),
+        exportVersion: 'VPWP_QUOTE_V5'
+      };
+    }
+
+    function renderItems() {
+      els.itemList.innerHTML = '';
+      state.items.forEach((item, index) => {
+        const card = document.createElement('div');
+        card.className = 'item-card';
+        card.innerHTML = `
+          <div class="item-head">
+            <div class="item-pill">${index + 1}</div>
+            <button class="btn btn-danger btn-sm" type="button" data-remove="${index}">Remove</button>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label>Item Name</label>
+              <input type="text" data-key="itemName" data-index="${index}" value="${escapeHtml(item.itemName)}" placeholder="Concrete common area cleaning" />
+            </div>
+            <div class="field">
+              <label>Quantity</label>
+              <input type="number" min="0" step="1" data-key="quantity" data-index="${index}" value="${item.quantity}" />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label>Unit Price</label>
+              <input type="number" min="0" step="0.01" data-key="unitPrice" data-index="${index}" value="${item.unitPrice}" />
+            </div>
+            <div class="field">
+              <label>Line Total</label>
+              <input class="line-total" type="text" value="${money((Number(item.quantity)||0) * (Number(item.unitPrice)||0))}" disabled />
+            </div>
+          </div>
+          <div class="field">
+            <label>Description</label>
+            <textarea data-key="description" data-index="${index}" placeholder="Describe the service scope clearly...">${escapeHtml(item.description)}</textarea>
+          </div>
+        `;
+        els.itemList.appendChild(card);
+      });
+    }
+
+    function addItem(item = {}) {
+      state.items.push({
+        itemName: item.itemName || '',
+        description: item.description || '',
+        quantity: item.quantity ?? 1,
+        unitPrice: item.unitPrice ?? 0
+      });
+      renderItems();
+      renderPreview();
+    }
+
+    function removeItem(index) {
+      if (state.items.length === 1) {
+        state.items[0] = { itemName: '', description: '', quantity: 1, unitPrice: 0 };
+      } else {
+        state.items.splice(index, 1);
+      }
+      renderItems();
+      renderPreview();
+    }
+
+    function renderPreview() {
+      const data = getData();
+      els.filenamePreview.textContent = data.filenameBase;
+      updateCompanyReadonlyCard(data);
+
+      const logoSrc = data.logoDataUrl || data.logoUrl || DEFAULTS.logoUrl;
+      els.topbarLogo.src = logoSrc;
+
+      const billToLines = [
+        data.billTo.name ? `<strong>${escapeHtml(data.billTo.name)}</strong>` : '',
+        data.billTo.company ? escapeHtml(data.billTo.company) : '',
+        data.billTo.address ? nl2br(data.billTo.address) : '',
+        data.billTo.phone ? `Phone: ${escapeHtml(data.billTo.phone)}` : '',
+        data.billTo.email ? `Email: ${escapeHtml(data.billTo.email)}` : ''
+      ].filter(Boolean).join('<br>');
+
+      const issuedByLines = `<strong>${escapeHtml(data.companyName || DEFAULTS.companyName)}</strong><br>${nl2br(data.companyAddress)}<br>Email: ${escapeHtml(data.companyEmail)}<br>Phone: ${escapeHtml(data.companyPhone)}<br>GST: ${escapeHtml(data.gstNumber)}`;
+
+      const rows = data.items.length ? data.items.map((item, idx) => {
+        const lineTotal = item.quantity * item.unitPrice;
+        return `
+          <tr>
+            <td style="width:25%">
+              <div class="service-name">${escapeHtml(item.itemName || `Item ${idx + 1}`)}</div>
+            </td>
+            <td><div class="desc-text">${escapeHtml(item.description || '').replace(/\n/g, '<br>')}</div></td>
+            <td class="num" style="width:10%">${item.quantity || 0}</td>
+            <td class="num" style="width:14%">${money(item.unitPrice)}</td>
+            <td class="num" style="width:16%">${money(lineTotal)}</td>
+          </tr>`;
+      }).join('') : `
+          <tr>
+            <td colspan="5" style="padding:20px; text-align:center; color:#6f8398;">Add a service item on the left to start building the quote.</td>
+          </tr>`;
+
+      const markBlock = data.mark ? `MARK: ${data.mark}` : 'MARK not added';
+      const markNoteText = data.markNote || 'No MARK note added.';
+      const termsText = data.termsText || 'No terms added.';
+
+      els.quotePreview.innerHTML = `
+        <div class="quote-hero">
+          <div class="brand-side">
+            <div class="brand-logo">
+              <img src="${escapeHtml(logoSrc)}" alt="Company logo" crossorigin="anonymous" referrerpolicy="no-referrer" onerror="this.style.display='none'; this.parentElement.innerHTML='${escapeHtml(data.companyName || DEFAULTS.companyName)}';">
+            </div>
+            <div class="brand-copy">
+              <h2>${escapeHtml(data.companyName || DEFAULTS.companyName)}</h2>
+              <div class="tag">Professional exterior cleaning quotation</div>
+              <div class="meta">${nl2br(data.companyAddress)}<br>Email: ${escapeHtml(data.companyEmail)}<br>Phone: ${escapeHtml(data.companyPhone)}<br>GST: ${escapeHtml(data.gstNumber)}</div>
+            </div>
+          </div>
+          <div class="quote-side">
+            <div class="title">QUOTE</div>
+            <div class="meta-grid">
+              <div class="meta-row"><span>Quote #</span><strong>${escapeHtml(data.quoteNumber || '-')}</strong></div>
+              <div class="meta-row"><span>MARK</span><strong>${escapeHtml(data.mark || '-')}</strong></div>
+              <div class="meta-row"><span>Quote Date</span><strong>${escapeHtml(formatDate(data.invoiceDate))}</strong></div>
+              <div class="meta-row"><span>Due Date</span><strong>${escapeHtml(formatDate(data.dueDate))}</strong></div>
+              <div class="meta-row"><span>Tax Rate</span><strong>${escapeHtml(String(data.taxRate))}%</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="quote-body">
+          <div class="dual-cards">
+            <div class="info-card">
+              <div class="head">Bill To</div>
+              <div class="body">${billToLines || 'Enter bill-to details.'}</div>
+            </div>
+            <div class="info-card">
+              <div class="head">Issued By</div>
+              <div class="body">${issuedByLines}</div>
+            </div>
+          </div>
+
+          <table class="items-table">
+            <thead>
+              <tr>
+                <th>Service / Item</th>
+                <th>Description</th>
+                <th style="width:10%; text-align:right;">Qty</th>
+                <th style="width:14%; text-align:right;">Unit</th>
+                <th style="width:16%; text-align:right;">Amount</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+
+          <div class="summary-wrap">
+            <div class="notes-box">
+              <div class="head">MARK / Remarks / Terms</div>
+              <div class="body"><span class="mark-label">${escapeHtml(markBlock)}</span>\n\n${escapeHtml(markNoteText)}\n\nTerms & Conditions\n\n${escapeHtml(termsText)}</div>
+            </div>
+            <div class="totals">
+              <div class="total-row"><div>Subtotal</div><div>${money(data.subtotal)}</div></div>
+              <div class="total-row"><div>Tax (${Number(data.taxRate || 0).toFixed(2)}%)</div><div>${money(data.taxAmount)}</div></div>
+              <div class="total-row grand"><div>Total</div><strong>${money(data.total)}</strong></div>
+            </div>
+          </div>
+
+          <div class="footnote">
+            <div>File name: ${escapeHtml(data.filenameBase)}</div>
+            <div>${escapeHtml(data.companyName || DEFAULTS.companyName)} · ${escapeHtml(data.companyPhone)}</div>
+          </div>
+        </div>
+      `;
+
+      els.floatingGrand.textContent = money(data.total);
+      els.floatingItems.textContent = String(data.items.length || 0);
+      els.floatingSubtotal.textContent = money(data.subtotal);
+    }
+
+    function buildRowHeight(text = '', base = 22, charsPerLine = 34) {
+      const lines = String(text || '').split(/\n/);
+      const visualLines = lines.reduce((sum, line) => sum + Math.max(1, Math.ceil((line.length || 1) / charsPerLine)), 0);
+      return Math.max(base, visualLines * 14);
+    }
+
+    function downloadBlob(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+    }
+
+    async function exportExcel() {
+      try {
+        setStatus('Preparing Excel...', '');
+        if (!window.ExcelJS) throw new Error('Excel library did not load.');
+
+        const data = getData();
+        const wb = new ExcelJS.Workbook();
+        wb.creator = 'ChatGPT Quote Builder';
+        wb.created = new Date();
+        wb.modified = new Date();
+
+        const ws = wb.addWorksheet('Quote', {
+          pageSetup: {
+            paperSize: 1,
+            orientation: 'portrait',
+            fitToPage: true,
+            fitToWidth: 1,
+            fitToHeight: 0,
+            margins: { left: 0.35, right: 0.35, top: 0.45, bottom: 0.45, header: 0.2, footer: 0.2 }
+          },
+          views: [{ showGridLines: false }]
+        });
+
+        ws.properties.defaultRowHeight = 20;
+        ws.columns = [
+          { width: 22 },
+          { width: 32 },
+          { width: 9 },
+          { width: 13 },
+          { width: 15 }
+        ];
+
+        const C = {
+          navy: '0D2F6F',
+          navy2: '143F8F',
+          blue: '1E6FD5',
+          cyan: '2FB5EA',
+          sky: 'DFF3FB',
+          line: 'D6E6F2',
+          paper: 'FFFFFF',
+          text: '12304F',
+          soft: 'F7FBFE',
+          soft2: 'EEF8FD'
+        };
+
+        const fullBorder = {
+          top: { style: 'thin', color: { argb: C.line } },
+          left: { style: 'thin', color: { argb: C.line } },
+          right: { style: 'thin', color: { argb: C.line } },
+          bottom: { style: 'thin', color: { argb: C.line } }
+        };
+
+        function fillRange(startRow, endRow, color) {
+          for (let r = startRow; r <= endRow; r++) {
+            for (let c = 1; c <= 5; c++) {
+              ws.getRow(r).getCell(c).fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: color } };
+            }
+          }
+        }
+
+        fillRange(1, 5, C.navy);
+        [1,2,3,4,5].forEach(r => ws.getRow(r).height = r === 1 ? 26 : 21);
+
+        ws.mergeCells('A1:C1');
+        ws.getCell('A1').value = data.companyName || DEFAULTS.companyName;
+        ws.getCell('A1').font = { name: 'Arial', size: 18, bold: true, color: { argb: C.paper } };
+        ws.getCell('A1').alignment = { vertical: 'middle', horizontal: 'left' };
+
+        ws.mergeCells('A2:C5');
+        ws.getCell('A2').value = `${data.companyAddress}\nPhone: ${data.companyPhone}\nEmail: ${data.companyEmail}\nGST: ${data.gstNumber}`;
+        ws.getCell('A2').font = { name: 'Arial', size: 10, color: { argb: C.paper } };
+        ws.getCell('A2').alignment = { vertical: 'middle', horizontal: 'left', wrapText: true };
+
+        ws.mergeCells('D1:E1');
+        ws.getCell('D1').value = 'QUOTE';
+        ws.getCell('D1').font = { name: 'Arial', size: 22, bold: true, color: { argb: C.paper } };
+        ws.getCell('D1').alignment = { vertical: 'middle', horizontal: 'center' };
+
+        ws.mergeCells('D2:E5');
+        ws.getCell('D2').fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: C.navy } };
+        ws.getCell('D2').border = fullBorder;
+
+        const logoDataUrl = data.logoDataUrl || await loadImageAsDataUrl(data.logoUrl);
+        if (logoDataUrl) {
+          try {
+            const imageId = wb.addImage({ base64: logoDataUrl, extension: 'png' });
+            ws.addImage(imageId, {
+              tl: { col: 3.18, row: 1.15 },
+              ext: { width: 155, height: 82 }
+            });
+          } catch (err) {
+            console.warn('Logo image could not be embedded in Excel.', err);
+            ws.getCell('D2').value = data.companyName || DEFAULTS.companyName;
+            ws.getCell('D2').font = { name: 'Arial', size: 12, bold: true, color: { argb: C.paper } };
+            ws.getCell('D2').alignment = { vertical: 'middle', horizontal: 'center', wrapText: true };
+          }
+        } else {
+          ws.getCell('D2').value = data.companyName || DEFAULTS.companyName;
+          ws.getCell('D2').font = { name: 'Arial', size: 12, bold: true, color: { argb: C.paper } };
+          ws.getCell('D2').alignment = { vertical: 'middle', horizontal: 'center', wrapText: true };
+        }
+
+        ws.mergeCells('A7:C11');
+        ws.mergeCells('D7:E11');
+        for (let r = 7; r <= 11; r++) {
+          for (let c = 1; c <= 5; c++) {
+            ws.getRow(r).getCell(c).fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: C.soft2 } };
+            ws.getRow(r).getCell(c).border = fullBorder;
+          }
+          ws.getRow(r).height = 20;
+        }
+
+        ws.getCell('A7').value = `BILL TO\n\n${[
+          data.billTo.name,
+          data.billTo.company,
+          data.billTo.address,
+          data.billTo.phone ? 'Phone: ' + data.billTo.phone : '',
+          data.billTo.email ? 'Email: ' + data.billTo.email : ''
+        ].filter(Boolean).join('\n') || 'Enter bill-to details.'}`;
+        ws.getCell('A7').font = { name: 'Arial', size: 10, color: { argb: C.text } };
+        ws.getCell('A7').alignment = { wrapText: true, vertical: 'top', horizontal: 'left' };
+
+        ws.getCell('D7').value = `QUOTE INFO\n\nQuote #: ${data.quoteNumber || '-'}\nMARK: ${data.mark || '-'}\nQuote Date: ${formatDate(data.invoiceDate)}\nDue Date: ${formatDate(data.dueDate)}\nTax Rate: ${Number(data.taxRate || 0).toFixed(2)}%`;
+        ws.getCell('D7').font = { name: 'Arial', size: 10, color: { argb: C.text } };
+        ws.getCell('D7').alignment = { wrapText: true, vertical: 'top', horizontal: 'left' };
+
+        const headerRow = 13;
+        ['A','B','C','D','E'].forEach((col, idx) => {
+          const labels = ['Item', 'Description', 'Qty', 'Unit Price', 'Amount'];
+          const cell = ws.getCell(`${col}${headerRow}`);
+          cell.value = labels[idx];
+          cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: C.sky } };
+          cell.font = { name: 'Arial', size: 10, bold: true, color: { argb: C.navy } };
+          cell.alignment = { vertical: 'middle', horizontal: idx >= 2 ? 'right' : 'left' };
+          cell.border = fullBorder;
+        });
+        ws.getRow(headerRow).height = 22;
+
+        const rows = data.items.length ? data.items : [{ itemName: '', description: '', quantity: 0, unitPrice: 0 }];
+        let row = headerRow + 1;
+        const itemStartRow = row;
+
+        rows.forEach((item) => {
+          ws.getCell(`A${row}`).value = item.itemName || '';
+          ws.getCell(`B${row}`).value = item.description || '';
+          ws.getCell(`C${row}`).value = Number(item.quantity || 0);
+          ws.getCell(`D${row}`).value = Number(item.unitPrice || 0);
+          ws.getCell(`E${row}`).value = { formula: `C${row}*D${row}` };
+
+          ['A','B','C','D','E'].forEach((col) => {
+            const cell = ws.getCell(`${col}${row}`);
+            cell.border = fullBorder;
+            cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: C.paper } };
+            cell.font = { name: 'Arial', size: 10, color: { argb: C.text } };
+            cell.alignment = { vertical: 'top', horizontal: ['C','D','E'].includes(col) ? 'right' : 'left', wrapText: true };
+          });
+          ws.getCell(`D${row}`).numFmt = '$#,##0.00';
+          ws.getCell(`E${row}`).numFmt = '$#,##0.00';
+          ws.getRow(row).height = Math.max(buildRowHeight(item.itemName, 22, 20), buildRowHeight(item.description, 22, 32));
+          row += 1;
+        });
+
+        const lastItemRow = row - 1;
+        const totalStartRow = Math.max(row + 1, 20);
+        ['D','E'].forEach((col) => {
+          [totalStartRow, totalStartRow + 1, totalStartRow + 2].forEach((r) => {
+            const cell = ws.getCell(`${col}${r}`);
+            cell.border = fullBorder;
+            cell.alignment = { vertical: 'middle', horizontal: col === 'E' ? 'right' : 'left' };
+            cell.font = { name: 'Arial', size: 10, bold: true, color: { argb: r === totalStartRow + 2 ? C.paper : C.text } };
+            if (col === 'E') cell.numFmt = '$#,##0.00';
+          });
+        });
+        ws.getCell(`D${totalStartRow}`).value = 'Subtotal';
+        ws.getCell(`E${totalStartRow}`).value = { formula: `SUM(E${itemStartRow}:E${lastItemRow})` };
+        ws.getCell(`D${totalStartRow + 1}`).value = `Tax (${Number(data.taxRate || 0).toFixed(2)}%)`;
+        ws.getCell(`E${totalStartRow + 1}`).value = { formula: `E${totalStartRow}*${Number(data.taxRate || 0) / 100}` };
+        ws.getCell(`D${totalStartRow + 2}`).value = 'Total';
+        ws.getCell(`E${totalStartRow + 2}`).value = { formula: `E${totalStartRow}+E${totalStartRow + 1}` };
+        ws.getCell(`D${totalStartRow + 2}`).fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: C.blue } };
+        ws.getCell(`E${totalStartRow + 2}`).fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: C.blue } };
+
+        const noteStartRow = totalStartRow + 4;
+        ws.mergeCells(`A${noteStartRow}:E${noteStartRow + 8}`);
+        for (let r = noteStartRow; r <= noteStartRow + 8; r++) {
+          for (let c = 1; c <= 5; c++) {
+            const cell = ws.getRow(r).getCell(c);
+            cell.border = fullBorder;
+            cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: C.soft } };
+          }
+        }
+        ws.getCell(`A${noteStartRow}`).value = `MARK / REMARKS\n\n${data.mark ? 'MARK: ' + data.mark + '\n\n' : ''}${data.markNote || 'No MARK note added.'}\n\nTERMS & CONDITIONS\n\n${data.termsText || ''}`;
+        ws.getCell(`A${noteStartRow}`).font = { name: 'Arial', size: 10, color: { argb: C.text } };
+        ws.getCell(`A${noteStartRow}`).alignment = { wrapText: true, vertical: 'top', horizontal: 'left' };
+        ws.getRow(noteStartRow).height = buildRowHeight(ws.getCell(`A${noteStartRow}`).value, 150, 60);
+
+        const footerRow = noteStartRow + 10;
+        ws.mergeCells(`A${footerRow}:E${footerRow}`);
+        ws.getCell(`A${footerRow}`).value = `${data.companyName} · ${data.companyPhone} · ${data.companyEmail}`;
+        ws.getCell(`A${footerRow}`).font = { name: 'Arial', size: 9, italic: true, color: { argb: C.navy } };
+        ws.getCell(`A${footerRow}`).alignment = { horizontal: 'center' };
+
+        ws.headerFooter.oddFooter = `&C${data.filenameBase}`;
+
+        const meta = wb.addWorksheet('__QUOTE_DATA__');
+        meta.state = 'veryHidden';
+        meta.getCell('A1').value = 'VPWP_QUOTE_V5';
+        meta.getCell('A2').value = JSON.stringify(data);
+
+        const buffer = await wb.xlsx.writeBuffer();
+        downloadBlob(new Blob([buffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), `${data.filenameBase}.xlsx`);
+        setStatus(`Excel exported: ${data.filenameBase}.xlsx`, 'ok');
+        showToast('Excel export started.');
+      } catch (err) {
+        console.error(err);
+        setStatus(`Excel export failed: ${err.message || err}`, 'err');
+      }
+    }
+
+    async function exportPdf() {
+      try {
+        setStatus('Preparing PDF...', '');
+        if (!window.html2canvas || !window.jspdf) throw new Error('PDF library did not load.');
+
+        const data = getData();
+        const previewNode = els.quotePreview;
+        const canvas = await html2canvas(previewNode, {
+          scale: 2,
+          useCORS: true,
+          backgroundColor: '#ffffff',
+          logging: false,
+          imageTimeout: 0,
+          windowWidth: previewNode.scrollWidth
+        });
+
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF({ orientation: 'portrait', unit: 'pt', format: 'letter', compress: true });
+        doc.setProperties({ title: data.filenameBase });
+
+        const pageWidth = doc.internal.pageSize.getWidth();
+        const pageHeight = doc.internal.pageSize.getHeight();
+        const margin = 22;
+        const printableWidth = pageWidth - margin * 2;
+        const printableHeight = pageHeight - margin * 2;
+        const scale = printableWidth / canvas.width;
+        const pageCanvasHeight = Math.floor(printableHeight / scale);
+
+        let renderedHeight = 0;
+        let pageIndex = 0;
+        while (renderedHeight < canvas.height) {
+          const pageCanvas = document.createElement('canvas');
+          pageCanvas.width = canvas.width;
+          pageCanvas.height = Math.min(pageCanvasHeight, canvas.height - renderedHeight);
+          const ctx = pageCanvas.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, pageCanvas.width, pageCanvas.height);
+          ctx.drawImage(canvas, 0, renderedHeight, canvas.width, pageCanvas.height, 0, 0, canvas.width, pageCanvas.height);
+          const imgData = pageCanvas.toDataURL('image/jpeg', 0.96);
+          const imgHeight = pageCanvas.height * scale;
+          if (pageIndex > 0) doc.addPage();
+          doc.addImage(imgData, 'JPEG', margin, margin, printableWidth, imgHeight);
+          renderedHeight += pageCanvas.height;
+          pageIndex += 1;
+        }
+
+        const blobUrl = doc.output('bloburl');
+        const opened = window.open(blobUrl, '_blank');
+        if (!opened) {
+          doc.save(`${data.filenameBase}.pdf`);
+          setStatus('Pop-up blocked, so PDF was downloaded instead.', 'ok');
+        } else {
+          setStatus('PDF opened in a new tab.', 'ok');
+        }
+        showToast('PDF ready.');
+      } catch (err) {
+        console.error(err);
+        setStatus(`PDF export failed: ${err.message || err}`, 'err');
+      }
+    }
+
+    async function handleExcelUpload(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        setStatus('Reading uploaded Excel...', '');
+        if (!window.ExcelJS) throw new Error('Excel library did not load.');
+        const arrayBuffer = await file.arrayBuffer();
+        const workbook = new ExcelJS.Workbook();
+        await workbook.xlsx.load(arrayBuffer);
+        const metaSheet = workbook.getWorksheet('__QUOTE_DATA__');
+        if (!metaSheet) throw new Error('Metadata sheet not found.');
+        const version = metaSheet.getCell('A1').value;
+        const raw = metaSheet.getCell('A2').value;
+        if (!raw || String(version).indexOf('VPWP_QUOTE') === -1) throw new Error('Unsupported workbook.');
+        const data = JSON.parse(raw);
+        applyData(data);
+        setStatus(`Loaded from Excel: ${file.name}`, 'ok');
+        showToast('Excel loaded back into the editor.');
+      } catch (err) {
+        console.error(err);
+        setStatus('Could not load that Excel. Please upload an Excel exported from this tool.', 'err');
+      } finally {
+        e.target.value = '';
+      }
+    }
+
+    function applyData(data) {
+      els.quoteNumber.value = data.quoteNumber || '';
+      els.mark.value = data.mark || '';
+      els.invoiceDate.value = data.invoiceDate || '';
+      els.dueDate.value = data.dueDate || '';
+      els.taxRate.value = data.taxRate ?? 5;
+      els.logoUrl.value = data.logoUrl || DEFAULTS.logoUrl;
+      els.billToName.value = data.billTo?.name || '';
+      els.billToCompany.value = data.billTo?.company || '';
+      els.billToPhone.value = data.billTo?.phone || '';
+      els.billToEmail.value = data.billTo?.email || '';
+      els.billToAddress.value = data.billTo?.address || '';
+      els.companyName.value = data.companyName || DEFAULTS.companyName;
+      els.companyAddress.value = data.companyAddress || DEFAULTS.companyAddress;
+      els.companyPhone.value = data.companyPhone || DEFAULTS.companyPhone;
+      els.companyEmail.value = data.companyEmail || DEFAULTS.companyEmail;
+      els.gstNumber.value = data.gstNumber || DEFAULTS.gstNumber;
+      els.markNote.value = data.markNote || '';
+      els.termsText.value = data.termsText || '';
+      state.items = Array.isArray(data.items) && data.items.length ? data.items.map(item => ({
+        itemName: item.itemName || '',
+        description: item.description || '',
+        quantity: item.quantity ?? 1,
+        unitPrice: item.unitPrice ?? 0
+      })) : [{ itemName: '', description: '', quantity: 1, unitPrice: 0 }];
+      renderItems();
+      resolveLogo();
+      renderPreview();
+    }
+
+    function attachLiveUpdates() {
+      [
+        els.quoteNumber, els.mark, els.invoiceDate, els.dueDate, els.taxRate, els.logoUrl,
+        els.billToName, els.billToCompany, els.billToPhone, els.billToEmail, els.billToAddress,
+        els.companyName, els.companyAddress, els.companyPhone, els.companyEmail, els.gstNumber,
+        els.markNote, els.termsText
+      ].forEach(el => {
+        el.addEventListener('input', () => {
+          renderPreview();
+          if (el === els.logoUrl) resolveLogo();
+        });
+        el.addEventListener('change', () => {
+          renderPreview();
+          if (el === els.logoUrl) resolveLogo();
+        });
+      });
+
+      els.itemList.addEventListener('input', (e) => {
+        const target = e.target;
+        if (!target.dataset.index) return;
+        const index = Number(target.dataset.index);
+        const key = target.dataset.key;
+        state.items[index][key] = (key === 'quantity' || key === 'unitPrice') ? Number(target.value || 0) : target.value;
+        const card = target.closest('.item-card');
+        if (card) {
+          const totalInput = card.querySelector('.line-total');
+          if (totalInput) totalInput.value = money((Number(state.items[index].quantity) || 0) * (Number(state.items[index].unitPrice) || 0));
+        }
+        renderPreview();
+      });
+
+      els.itemList.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-remove]');
+        if (!btn) return;
+        removeItem(Number(btn.dataset.remove));
+      });
+
+      document.getElementById('addItemBtn').addEventListener('click', () => addItem());
+      document.getElementById('floatAddItem').addEventListener('click', () => addItem());
+      document.getElementById('excelBtn').addEventListener('click', exportExcel);
+      document.getElementById('floatExcel').addEventListener('click', exportExcel);
+      document.getElementById('pdfBtn').addEventListener('click', exportPdf);
+      document.getElementById('floatPdf').addEventListener('click', exportPdf);
+      document.getElementById('uploadBtn').addEventListener('click', () => els.excelUpload.click());
+      document.getElementById('floatUpload').addEventListener('click', () => els.excelUpload.click());
+      els.excelUpload.addEventListener('change', handleExcelUpload);
+    }
+
+    function setInitialDates() {
+      const today = new Date().toISOString().slice(0, 10);
+      if (!els.invoiceDate.value) els.invoiceDate.value = today;
+      if (!els.dueDate.value) els.dueDate.value = today;
+    }
+
+    function init() {
+      setInitialDates();
+      state.items = [{
+        itemName: 'Concrete common area cleaning',
+        description: 'For cleaning all the concrete common area of property at 1959 165A St, Surrey. Our trained staff will use professional soft washing system and power washing system to clean all the concrete surface area of the property.',
+        quantity: 1,
+        unitPrice: 1904.80
+      }];
+      renderItems();
+      attachLiveUpdates();
+      resolveLogo();
+      renderPreview();
+      setStatus('Ready.', 'ok');
+    }
+
+    init();
+  </script>
+</body>
+</html>
